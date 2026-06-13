@@ -1,0 +1,32 @@
+<div class="d-flex justify-content-between mb-3">
+  <h5 class="mb-0">Appointment Details</h5>
+  <div class="d-flex gap-2">
+    <a href="/appointments/<%= appointment.id %>/edit" class="btn btn-sm btn-outline-primary">Edit</a>
+    <a href="/appointments" class="btn btn-sm btn-outline-secondary">← Back</a>
+  </div>
+</div>
+
+<div class="card border-0 shadow-sm" style="max-width:580px">
+  <div class="card-body">
+    <dl class="row">
+      <dt class="col-sm-4 text-muted">Customer</dt>
+      <dd class="col-sm-8"><a href="/customers/<%= appointment.customer.id %>"><%= appointment.customer.fullName %></a></dd>
+
+      <dt class="col-sm-4 text-muted">Date</dt>
+      <dd class="col-sm-8"><%= appointment.appointmentDate %></dd>
+
+      <dt class="col-sm-4 text-muted">Time</dt>
+      <dd class="col-sm-8"><%= appointment.appointmentTime ? appointment.appointmentTime.slice(0,5) : '–' %></dd>
+
+      <dt class="col-sm-4 text-muted">Purpose</dt>
+      <dd class="col-sm-8"><%= appointment.purpose %></dd>
+
+      <dt class="col-sm-4 text-muted">Status</dt>
+      <dd class="col-sm-8">
+        <span class="badge bg-<%= appointment.status==='confirmed'?'success':appointment.status==='pending'?'warning text-dark':'secondary' %> text-capitalize">
+          <%= appointment.status %>
+        </span>
+      </dd>
+    </dl>
+  </div>
+</div>

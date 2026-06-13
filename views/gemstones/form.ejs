@@ -1,0 +1,49 @@
+<% const fd = gemstone || formData %>
+
+<div class="card border-0 shadow-sm" style="max-width:560px">
+  <div class="card-header bg-white border-0 pt-3">
+    <h6 class="mb-0"><%= gemstone ? 'Edit Gemstone' : 'Add Gemstone' %></h6>
+  </div>
+  <div class="card-body">
+    <form action="<%= gemstone ? `/gemstones/${gemstone.id}?_method=PUT` : '/gemstones' %>"
+      method="POST" novalidate>
+
+      <div class="row g-3">
+        <div class="col-md-7">
+          <label class="form-label fw-semibold">Gemstone Name <span class="text-danger">*</span></label>
+          <input type="text" name="gemstoneName" class="form-control"
+            value="<%= fd.gemstoneName || fd.gemstone_name || '' %>" required />
+        </div>
+
+        <div class="col-md-5">
+          <label class="form-label fw-semibold">Zodiac Sign <span class="text-danger">*</span></label>
+          <select name="zodiacSign" class="form-select" required>
+            <% ZODIAC_SIGNS.forEach(z => { %>
+              <option value="<%= z %>" <%= (fd.zodiacSign === z || fd.zodiac_sign === z) ? 'selected' : '' %>>
+                <%= z %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label fw-semibold">Benefits</label>
+          <textarea name="benefits" class="form-control" rows="3"><%= fd.benefits || '' %></textarea>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Price Range</label>
+          <input type="text" name="priceRange" class="form-control" placeholder="e.g. ₹500 – ₹5,000 per carat"
+            value="<%= fd.priceRange || fd.price_range || '' %>" />
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-warning fw-semibold">
+          <i class="bi bi-check-lg me-1"></i> <%= gemstone ? 'Update' : 'Save' %>
+        </button>
+        <a href="/gemstones" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>

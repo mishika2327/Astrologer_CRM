@@ -1,0 +1,37 @@
+<div class="d-flex justify-content-between mb-3">
+  <h5 class="mb-0">Consultation Details</h5>
+  <div class="d-flex gap-2">
+    <a href="/consultations/<%= consultation.id %>/edit" class="btn btn-sm btn-outline-primary">Edit</a>
+    <a href="/consultations" class="btn btn-sm btn-outline-secondary">← Back</a>
+  </div>
+</div>
+
+<div class="card border-0 shadow-sm" style="max-width:640px">
+  <div class="card-body">
+    <dl class="row">
+      <dt class="col-sm-4 text-muted">Customer</dt>
+      <dd class="col-sm-8">
+        <a href="/customers/<%= consultation.customer.id %>"><%= consultation.customer.fullName %></a>
+      </dd>
+
+      <dt class="col-sm-4 text-muted">Astrologer</dt>
+      <dd class="col-sm-8"><%= consultation.astrologerName %></dd>
+
+      <dt class="col-sm-4 text-muted">Date</dt>
+      <dd class="col-sm-8"><%= consultation.consultationDate %></dd>
+
+      <dt class="col-sm-4 text-muted">Type</dt>
+      <dd class="col-sm-8 text-capitalize"><%= consultation.consultationType.replace(/_/g,' ') %></dd>
+
+      <dt class="col-sm-4 text-muted">Status</dt>
+      <dd class="col-sm-8">
+        <span class="badge bg-<%= consultation.status==='completed'?'success':consultation.status==='scheduled'?'primary':'secondary' %> text-capitalize">
+          <%= consultation.status.replace('_',' ') %>
+        </span>
+      </dd>
+
+      <dt class="col-sm-4 text-muted">Notes</dt>
+      <dd class="col-sm-8"><%= consultation.notes || '–' %></dd>
+    </dl>
+  </div>
+</div>

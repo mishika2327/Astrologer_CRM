@@ -1,0 +1,87 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h5 class="mb-0"><%= customer.fullName %></h5>
+    <small class="text-muted">Customer ID #<%= customer.id %></small>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="/customers/<%= customer.id %>/edit" class="btn btn-sm btn-outline-primary">
+      <i class="bi bi-pencil me-1"></i>Edit
+    </a>
+    <a href="/customers" class="btn btn-sm btn-outline-secondary">← Back</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <!-- Profile Card -->
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted mb-3 border-bottom pb-2">Birth Details</h6>
+        <dl class="row small mb-0">
+          <dt class="col-5 text-muted">Email</dt>
+          <dd class="col-7"><%= customer.email || '–' %></dd>
+
+          <dt class="col-5 text-muted">Phone</dt>
+          <dd class="col-7"><%= customer.phone %></dd>
+
+          <dt class="col-5 text-muted">Date of Birth</dt>
+          <dd class="col-7"><%= customer.dateOfBirth %></dd>
+
+          <dt class="col-5 text-muted">Birth Time</dt>
+          <dd class="col-7"><%= customer.birthTime ? customer.birthTime.slice(0,5) : '–' %></dd>
+
+          <dt class="col-5 text-muted">Birth Place</dt>
+          <dd class="col-7"><%= customer.birthPlace || '–' %></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Consultations -->
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-header bg-white border-0 pt-3 d-flex justify-content-between">
+        <span class="fw-semibold small">Recent Consultations</span>
+        <a href="/consultations/new" class="btn btn-xs btn-outline-warning btn-sm" style="font-size:.7rem;padding:.15rem .4rem">+ Add</a>
+      </div>
+      <div class="card-body p-0">
+        <% if (!customer.consultations || customer.consultations.length === 0) { %>
+          <p class="text-muted text-center py-3 small">No consultations yet.</p>
+        <% } else { %>
+          <ul class="list-group list-group-flush small">
+            <% customer.consultations.forEach(c => { %>
+              <li class="list-group-item">
+                <div class="fw-semibold text-capitalize"><%= c.consultationType.replace('_',' ') %></div>
+                <div class="text-muted"><%= c.consultationDate %> · <%= c.astrologerName %></div>
+              </li>
+            <% }) %>
+          </ul>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Appointments -->
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-header bg-white border-0 pt-3 d-flex justify-content-between">
+        <span class="fw-semibold small">Recent Appointments</span>
+        <a href="/appointments/new" class="btn btn-outline-warning btn-sm" style="font-size:.7rem;padding:.15rem .4rem">+ Add</a>
+      </div>
+      <div class="card-body p-0">
+        <% if (!customer.appointments || customer.appointments.length === 0) { %>
+          <p class="text-muted text-center py-3 small">No appointments yet.</p>
+        <% } else { %>
+          <ul class="list-group list-group-flush small">
+            <% customer.appointments.forEach(a => { %>
+              <li class="list-group-item">
+                <div class="fw-semibold"><%= a.purpose %></div>
+                <div class="text-muted"><%= a.appointmentDate %> <%= a.appointmentTime ? a.appointmentTime.slice(0,5) : '' %></div>
+              </li>
+            <% }) %>
+          </ul>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
